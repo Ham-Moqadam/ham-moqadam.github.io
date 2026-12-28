@@ -13,6 +13,12 @@
             display: none !important;
         }
 
+        .publication-list li {
+            margin-bottom: 1em;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
         nav a.current {
             color: orange;
             text-decoration: underline;
@@ -288,12 +294,45 @@
 
     <section id="publications">
         <h2>Publications</h2>
-        <p>- Review Article: Feature tracing in radio-echo sounding products of terrestrial ice sheets and planetary bodies.
-        DOI: <a href="https://doi.org/10.5194/tc-19-2159-2025">10.5194/tc-19-2159-2025</a></p>
-        <p>- Going deeper with deep learning: Automatically tracing internal reflection horizons in ice sheets – methodology and benchmark dataset. <br><strong>(introducing IRHMapNet framework)</strong>
-        DOI: <a href="10.1029/2024JH000493">10.1029/2024JH000493</a></p>
-        <p>- Autoregressive mark-tracing for radiostratigraphy: A lightweight model for annotating internal reflection horizons in ice sheets. 
-        <br>(Under preparation)<strong> (introducing IRHMapART framework)</strong>
+
+        <h3>Journal Articles</h3>
+        <ul class="publication-list">
+            <li>
+                <strong>HorizonART: Lightweight Autoregressive Mark-Tracing for Annotating Internal Reflection Horizons in Ice Sheets</strong><br>
+                <u>Hameed Moqadam</u>, Olaf Eisen, Daniel Steinhage, Adalbert Wilhelm, Troels Arnfred Bojesen<br>
+                <em>IEEE Transactions on Geoscience and Remote Sensing, 2026</em>. DOI: <a href="https://doi.org/10.1109/tgrs.2026.3756795" target="_blank">10.1109/tgrs.2026.3756795</a>
+            </li>
+
+            <li>
+                <strong>Review Article: Feature tracing in radio-echo sounding products of terrestrial ice sheets and planetary bodies</strong><br>
+                <u>Hameed Moqadam</u>, Olaf Eisen<br>
+                <em>The Cryosphere, 2025</em>. DOI: <a href="https://doi.org/10.5194/tc-19-2159-2025" target="_blank">10.5194/tc-19-2159-2025</a>
+            </li>
+
+            <li>
+                <strong>Going deeper with deep learning: Automatically tracing internal reflection horizons in ice sheets – methodology and benchmark dataset</strong> (introducing the IRHMapNet framework)<br>
+                <u>Hameed Moqadam</u>, Daniel Steinhage, Adalbert Wilhelm, Olaf Eisen<br>
+                <em>Journal of Geophysical Research: Machine Learning and Computation, 2025</em>. DOI: <a href="https://doi.org/10.1029/2024JH000493" target="_blank">10.1029/2024JH000493</a>
+            </li>
+        </ul>
+
+        <h3>Preprints</h3>
+        <ul class="publication-list">
+            <li>
+                <strong>The human factor in GPR-derived ice thickness: Inter-analyst variability as a benchmark for automated boundary layer picking</strong><br>
+                Anna Siebenbrunner, Torbjörn Kagel, Erik Schytt Mannerfelt, <u>Hameed Moqadam</u>, Ilaria Santin, Michael Krautblatter<br>
+                <em>Preprint, December 2026</em>. DOI: <a href="https://doi.org/10.31223/x56r7h" target="_blank">10.31223/x56r7h</a>
+            </li>
+        </ul>
+
+        <h3>Datasets</h3>
+        <ul class="publication-list">
+            <li>
+                <strong>The SUMup collaborative database: Surface mass balance, subsurface temperature and density measurements from the Greenland and Antarctic ice sheets (2026 release)</strong><br>
+                Baptiste Vandecrux, Andreas Peter Ahlstrøm, Pete Douglas Akers, et al. (121 authors, including <u>Hameed Moqadam</u>)<br>
+                <em>Arctic Data Center, December 2026</em>. DOI: <a href="https://doi.org/10.18739/A2M61BR5M" target="_blank">10.18739/A2M61BR5M</a>
+            </li>
+        </ul>
     </section>
     
     
