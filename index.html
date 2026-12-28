@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- To change the font, set data-font to "4" (Space Grotesk + Inter) or "5" (Source Serif 4 + Source Sans 3) -->
+<html lang="en" data-font="4">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,68 @@
     <script>document.documentElement.classList.add('js');</script>
 
     <style>
+        @font-face {
+            font-family: "Inter";
+            src: url("inter.woff2") format("woff2");
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Inter";
+            src: url("inter-italic.woff2") format("woff2");
+            font-weight: 100 900;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Space Grotesk";
+            src: url("space-grotesk.woff2") format("woff2");
+            font-weight: 300 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Source Serif 4";
+            src: url("source-serif-4.woff2") format("woff2");
+            font-weight: 200 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Source Sans 3";
+            src: url("source-sans-3.woff2") format("woff2");
+            font-weight: 200 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Source Sans 3";
+            src: url("source-sans-3-italic.woff2") format("woff2");
+            font-weight: 200 900;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        html[data-font="4"] {
+            --font-heading: "Space Grotesk", Arial, sans-serif;
+            --font-text: "Inter", Arial, sans-serif;
+        }
+
+        html[data-font="5"] {
+            --font-heading: "Source Serif 4", Georgia, serif;
+            --font-text: "Source Sans 3", Arial, sans-serif;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading, Arial, sans-serif);
+        }
+
         /* One section at a time: only the section marked "active" is shown */
         html.js section:not(.active) {
             display: none !important;
@@ -25,7 +88,7 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
+            font-family: var(--font-text, Arial, sans-serif);
             margin: 0;
             padding: 0;
             background-color: #5C618B; /* #2F7674; */
@@ -63,7 +126,7 @@
             }
         }
 
-        @media (max-width: 1760px) {
+        @media (max-width: 1820px) {
             header {
                 padding: 1em;
             }
