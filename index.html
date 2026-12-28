@@ -5,7 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Personal Website</title>
     
+    <script>document.documentElement.classList.add('js');</script>
+
     <style>
+        /* One section at a time: only the section marked "active" is shown */
+        html.js section:not(.active) {
+            display: none !important;
+        }
+
+        nav a.current {
+            color: orange;
+            text-decoration: underline;
+        }
+
         body {
             font-family: Arial, sans-serif;
             margin: 0;
@@ -35,6 +47,24 @@
             text-decoration: none;
             margin: 0 0.5em;
             font-size: 1em;
+        }
+
+        /* On narrower screens, put the menu under the name instead of over it */
+        @media (max-width: 1350px) {
+            header {
+                padding: 1em;
+            }
+
+            nav {
+                position: static;
+                padding: 0.5em 0 0;
+                line-height: 1.6;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 0 1em 0 0;
+            }
         }
 
         nav a:hover {
@@ -81,7 +111,7 @@
         .bio-logo {
 	    text-align: center;
 	    margin-top: -10px;
-	    margin-bottom: -20px;
+	    margin-bottom: 1em;
 	}
 
 	.bio-logo img {
@@ -222,10 +252,13 @@
             <a href="#bio">Bio</a>
             <a href="#publications">Publications</a>
             <a href="#field">Field Experience</a>
+            <a href="#grants">Grants</a>
             <a href="#conference-attendance">Conference Attendance</a>
             <a href="#invited-talks">Invited talks</a>
+            <!-- Uncomment together with the matching sections below
             <a href="#experience">Professional Experience</a>
             <a href="#education">Education</a>
+            -->
             <a href="#service-outreach">Service and Outreach</a>
             <a href="#hobbies">Hobbies</a>
             <a href="#cv">CV</a>
@@ -524,7 +557,7 @@
 
     <section id="cv">
         <h2>CV</h2>
-        <iframe src="HAMEED_MOQADAM_CV.pdf" width="100%" height="800px" style="border: none;"></iframe>
+        <iframe loading="lazy" src="HAMEED_MOQADAM_CV.pdf" width="100%" height="800px" style="border: none;"></iframe>
         <p>
             <a href="HAMEED_MOQADAM_CV.pdf" download class="download-btn">Download My CV</a>
         </p>
@@ -554,6 +587,23 @@
     </footer>
     
 
+
+<script>
+    // Show the section named in the address (e.g. #publications); default is the bio
+    function showSection() {
+        const wanted = document.getElementById(location.hash.slice(1));
+        const active = wanted && wanted.tagName === 'SECTION' ? wanted : document.getElementById('bio');
+        document.querySelectorAll('section').forEach(function(s) {
+            s.classList.toggle('active', s === active);
+        });
+        document.querySelectorAll('nav a').forEach(function(a) {
+            a.classList.toggle('current', a.getAttribute('href') === '#' + active.id);
+        });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    window.addEventListener('hashchange', showSection);
+    showSection();
+</script>
 
 <script>
     document.addEventListener('contextmenu', function(event) {
