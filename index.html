@@ -182,10 +182,24 @@
             color: white;
         }
 
+        /* Keeps the footer at the bottom of the window on short pages */
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
         footer {
+            width: 90%;
+            max-width: 1025px;
+            margin: auto auto 0;
+            padding: 0.5em 0;
             text-align: center;
-            padding: 2em;
             background-color: #dddaff;
+        }
+
+        footer p {
+            margin: 0;
         }
 
         iframe {
