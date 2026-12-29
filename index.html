@@ -6,9 +6,96 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Personal Website</title>
 
-    <script>document.documentElement.classList.add('js');</script>
+    <script>
+        document.documentElement.classList.add('js');
+        // Dark mode is the default; a visitor's own choice is remembered
+        try {
+            if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) {}
+    </script>
 
     <style>
+        /* COLOURS: dark mode (default) */
+        :root {
+            --page: #5C618B; /* #2F7674; */
+            --text: white;
+            --link: #BFE6FF;
+            --link-hover: white;
+            --line: #ccc;
+            --line-soft: rgba(255, 255, 255, 0.35);
+            --header: #333;
+            --header-accent: #BFE6FF;
+            --footer: #dddaff;
+            --footer-text: black;
+        }
+
+        /* COLOURS: light mode */
+        html[data-theme="light"] {
+            --page: #F7F9FC;
+            --text: #22283A;
+            --link: #00707A;
+            --link-hover: #22283A;
+            --line: #C3CBD8;
+            --line-soft: #C3CBD8;
+            --header: #1F2A44;
+            --header-accent: #7FD6DC;
+            --footer: #E3E8F0;
+            --footer-text: #22283A;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            right: 1.5em;
+            bottom: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 0.5em;
+            padding: 0.4em 0.8em;
+            font: inherit;
+            font-size: 0.9em;
+            color: white;
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .theme-toggle:hover {
+            color: var(--header-accent);
+            border-color: var(--header-accent);
+        }
+
+        .theme-toggle svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        html:not(.js) .theme-toggle,
+        html:not([data-theme="light"]) .icon-moon,
+        html[data-theme="light"] .icon-sun {
+            display: none;
+        }
+
+        @media (max-width: 1820px) {
+            .theme-toggle {
+                top: 1em;
+                right: 1em;
+                bottom: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .theme-toggle {
+                top: 0.7em;
+                right: 0.7em;
+                padding: 0.5em;
+            }
+
+            .theme-toggle span {
+                display: none;
+            }
+        }
+
         @font-face {
             font-family: "Inter";
             src: url("inter.woff2") format("woff2");
@@ -82,7 +169,7 @@
         }
 
         .all-authors summary {
-            color: orange;
+            color: var(--link);
             cursor: pointer;
         }
 
@@ -93,7 +180,7 @@
         }
 
         nav a.current {
-            color: orange;
+            color: var(--header-accent);
             text-decoration: underline;
         }
 
@@ -101,11 +188,11 @@
             font-family: var(--font-text, Arial, sans-serif);
             margin: 0;
             padding: 0;
-            background-color: #5C618B; /* #2F7674; */
+            background-color: var(--page);
         }
 
         header {
-            background-color: #333;
+            background-color: var(--header);
             color: white;
             padding: 1em 2em;
             text-align: left;
@@ -154,6 +241,7 @@
         }
 
         nav a:hover {
+            color: var(--header-accent);
             text-decoration: underline;
         }
 
@@ -162,8 +250,8 @@
             margin: 0.1em auto;
             width: 90%;
             max-width: 1025px;
-            color: white;
-            background-color: #5C618B; /* #2F7674; */
+            color: var(--text);
+            background-color: var(--page);
             font-size: 1.35em;
             margin-bottom: 0.1em;
             padding-bottom: 3em; /* space between the content and the footer */
@@ -192,7 +280,7 @@
         }
 
         .header-links a:hover {
-            color: orange;
+            color: var(--header-accent);
         }
 
         .header-links svg {
@@ -313,12 +401,12 @@
             content: "";
             flex: 1;
             height: 1px;
-            background-color: #ccc;
+            background-color: var(--line);
         }
 
         h2 {
             font-size: 1.5em;
-            border-bottom: 2px solid #ccc;
+            border-bottom: 2px solid var(--line);
             padding-bottom: 0.1em;
             margin-bottom: 0.5em;
         }
@@ -344,7 +432,7 @@
 
         .bio-logo {
             width: 100%;
-            max-width: 330px; /* size of the logo */
+            max-width: 320px; /* size of the logo */
             margin: 0 auto;
         }
 
@@ -365,7 +453,7 @@
             position: absolute;
             top: 6px;
             height: var(--arrow);
-            border-left: 2px solid white;
+            border-left: 2px solid var(--text);
         }
 
         .logo-label::after {
@@ -375,8 +463,8 @@
             bottom: 1px;
             width: 10px;
             height: 10px;
-            border-right: 2px solid white;
-            border-bottom: 2px solid white;
+            border-right: 2px solid var(--text);
+            border-bottom: 2px solid var(--text);
             transform: rotate(45deg);
         }
 
@@ -444,13 +532,13 @@
         .photo-caption {
             margin-top: 0.5em;
             font-size: 0.9em;
-            color: orange;
+            color: var(--link);
         }
 
         .field-description {
             margin-top: 1em;
             font-size: 1em;
-            color: white;
+            color: var(--text);
         }
 
         /* Keeps the footer at the bottom of the window on short pages */
@@ -466,7 +554,8 @@
             margin: auto auto 0;
             padding: 0.5em 0;
             text-align: center;
-            background-color: #dddaff;
+            color: var(--footer-text);
+            background-color: var(--footer);
         }
 
         footer p {
@@ -491,13 +580,14 @@
         }
 
         .download-btn:hover {
+            color: white;
             background-color: #0056b3;
         }
 
         .contact-list {
             max-width: 700px;
             margin: 1.5em 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.35);
+            border-top: 1px solid var(--line-soft);
         }
 
         .contact-list a {
@@ -505,13 +595,14 @@
             align-items: center;
             gap: 0.8em;
             padding: 0.65em 0.2em;
-            color: white;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+            color: var(--text);
+            text-decoration: none;
+            border-bottom: 1px solid var(--line-soft);
             transition: color 0.2s, padding-left 0.2s;
         }
 
         .contact-list a:hover {
-            color: orange;
+            color: var(--link);
             padding-left: 0.6em;
             text-decoration: none;
         }
@@ -557,12 +648,14 @@
         }
 
         a {
-	    color: orange; /* Change to any color you prefer */
-	    text-decoration: none; /* Optional: removes the underline */
+	    color: var(--link);
+	    text-decoration: underline;
+	    text-decoration-thickness: 1px;
+	    text-underline-offset: 3px;
 	}
 
 	a:hover {
-	    color: #FF5733; /* Change to the color you want on hover */
+	    color: var(--link-hover);
 	    text-decoration: underline; /* Optional: adds underline on hover */
 	}
 
@@ -629,6 +722,7 @@
             <a href="#cv">CV</a>
             <a href="#contact">Contact</a>
         </nav>
+        <button class="theme-toggle" type="button"><svg class="icon-sun" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path fill="currentColor" d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"/></svg><svg class="icon-moon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></svg><span></span></button>
     </header>
 
 <section id="bio">
@@ -1150,6 +1244,25 @@
     </footer>
 
 
+
+<script>
+    // Dark and light mode button
+    const themeButton = document.querySelector('.theme-toggle');
+    function labelTheme() {
+        const label = document.documentElement.dataset.theme === 'light' ? 'Dark mode' : 'Light mode';
+        themeButton.querySelector('span').textContent = label;
+        themeButton.title = label;
+        themeButton.setAttribute('aria-label', 'Switch to ' + label.toLowerCase());
+    }
+    themeButton.addEventListener('click', function() {
+        const light = document.documentElement.dataset.theme !== 'light';
+        if (light) document.documentElement.dataset.theme = 'light';
+        else delete document.documentElement.dataset.theme;
+        try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+        labelTheme();
+    });
+    labelTheme();
+</script>
 
 <script>
     // Show the section named in the address (e.g. #publications); default is the bio
