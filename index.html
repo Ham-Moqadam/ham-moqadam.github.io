@@ -241,6 +241,17 @@
             font-size: 0.8em;
         }
 
+        .hobby-video {
+            margin: 1.2em 0;
+        }
+
+        .hobby-video video {
+            display: block;
+            max-width: min(100%, 600px);
+            max-height: 70vh;
+            border-radius: 8px;
+        }
+
         .talk-photo {
             max-width: 750px;
             margin: 1.2em 0;
@@ -909,6 +920,13 @@
 	<li>Playing acoustic guitar.</li>
        <!-- <li>Coding personal projects.</li> -->
     </ul>
+    <figure class="hobby-video">
+        <video controls playsinline preload="metadata">
+            <source src="me_putting.mp4#t=0.1" type="video/mp4">
+            <a href="me_putting.mp4">Download the disc golf video</a>
+        </video>
+        <figcaption class="photo-caption">Putting a disc in the basket</figcaption>
+    </figure>
 </section>
 
 
