@@ -476,10 +476,10 @@
 
         .logo-labels {
             position: relative;
-            height: 121px;
+            height: 305px;
         }
 
-        /* Arrow: --arrow is its length. Label: --shift moves it left */
+        /* Arrow: --arrow is its length. The label sits under its tip */
         .logo-label {
             position: absolute;
             top: 6px;
@@ -502,10 +502,10 @@
         .logo-label span {
             position: absolute;
             top: 100%;
-            left: 0;
-            margin-top: 4px;
-            transform: translateX(var(--shift));
-            white-space: nowrap;
+            margin-top: 6px;
+            text-align: center;
+            text-wrap: balance;
+            line-height: 1.3;
             font-size: 0.66em;
         }
 
@@ -786,9 +786,9 @@
     <div class="bio-logo">
         <img src="phd_logo.png" alt="Logo with four parts: a snowflake, radargram layers, a neural network and a ReLU function">
         <div class="logo-labels">
-            <div class="logo-label" style="left: 36.7%; --arrow: 26px; --shift: -62%;"><span>Radargram of an ice sheet</span></div>
-            <div class="logo-label" style="left: 60.2%; --arrow: 55px; --shift: -60%;"><span>Neural network</span></div>
-            <div class="logo-label" style="left: 85.2%; --arrow: 84px; --shift: -75%;"><span>ReLU (Rectified Linear Unit)</span></div>
+            <div class="logo-label" style="left: 36.7%; --arrow: 40px;"><span style="width: 185px; right: -66px;">Internal structure of ice sheets, shown by radio-echo sounding and radargrams</span></div>
+            <div class="logo-label" style="left: 60.2%; --arrow: 125px;"><span style="width: 235px; right: -68px;">Neural network: a model that learns to find patterns in data, here the layers inside the ice</span></div>
+            <div class="logo-label" style="left: 85.2%; --arrow: 210px;"><span style="width: 290px; right: -50px;">ReLU (Rectified Linear Unit): the activation function of the network. It keeps positive values and sets negative ones to zero</span></div>
         </div>
     </div>
 </section>
