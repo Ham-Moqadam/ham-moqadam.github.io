@@ -355,6 +355,28 @@
             border-radius: 8px;
         }
 
+        .photo-pairs {
+            margin: 1.2em 0;
+        }
+
+        .photo-pairs div {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .photo-pairs img {
+            display: block;
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .photo-pairs div {
+                grid-template-columns: 1fr;
+            }
+        }
+
         .talk-photo {
             max-width: 750px;
             margin: 1.2em 0;
@@ -1092,6 +1114,19 @@
     <figure class="talk-photo">
         <img src="antarchitecture-workshop.jpg" alt="Group photo of the workshop participants in the room and on the video call" loading="lazy">
         <figcaption class="photo-caption">AntArchitecture workshop at the SCAR Open Science Conference in Oslo</figcaption>
+    </figure>
+
+    <h3>Guest talk, ICT Research School, Bergen, November 2025</h3>
+    <p>I was invited back to the University of Bergen as a guest speaker at the annual gathering of the ICT Research School. My talk was called "PhD: Veni, Vidi, Vici", after Caesar's "I came, I saw, I conquered". I had defended my own PhD two months earlier, so I shared with the PhD students what had helped me on the way.</p>
+    <p>One part was about research stays, which are helpful, a lot of fun and good for your network. My own stay in Bergen was the best example. Another part was about visibility: keep your CV and GitHub up to date, contact researchers directly, and remember that good collaborations matter more than perfect papers. If people don't know that your work exists, it almost doesn't.</p>
+    <figure class="photo-pairs">
+        <div>
+            <a href="uib-talk-1-title.jpg" target="_blank"><img src="uib-talk-1-title.jpg" alt="Hameed Moqadam in front of the title slide of his talk" loading="lazy"></a>
+            <a href="uib-talk-2-research-stays.jpg" target="_blank"><img src="uib-talk-2-research-stays.jpg" alt="Hameed Moqadam speaking about research stays" loading="lazy"></a>
+            <a href="uib-talk-3-visibility.jpg" target="_blank"><img src="uib-talk-3-visibility.jpg" alt="Hameed Moqadam speaking about visibility" loading="lazy"></a>
+            <a href="uib-talk-4-closing.jpg" target="_blank"><img src="uib-talk-4-closing.jpg" alt="Hameed Moqadam at the closing slide, which says Glacias" loading="lazy"></a>
+        </div>
+        <figcaption class="photo-caption">"PhD: Veni, Vidi, Vici" at the University of Bergen</figcaption>
     </figure>
 
     <h3>Talks</h3>
