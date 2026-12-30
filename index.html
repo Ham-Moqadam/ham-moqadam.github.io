@@ -413,6 +413,7 @@
 
         /* Line from the end of the subsection name to the end of the column */
         #research h3,
+        #field h3,
         #invited-talks h3,
         #publications h3,
         #conference-attendance h3 {
@@ -422,6 +423,7 @@
         }
 
         #research h3::after,
+        #field h3::after,
         #invited-talks h3::after,
         #publications h3::after,
         #conference-attendance h3::after {
@@ -560,6 +562,19 @@
             margin-top: 0.5em;
             font-size: 0.9em;
             color: var(--link);
+        }
+
+        .field-map {
+            margin: 1.2em 0;
+        }
+
+        .field-map img {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            padding: 6px;
+            background-color: white;
+            border-radius: 8px;
         }
 
         .field-description {
@@ -898,6 +913,22 @@
 
     <section id="field">
         <h2>Field Experience</h2>
+        <p>From October 2023 to January 2024, I took part in an Antarctic expedition in Dronning Maud Land. I worked with a multidisciplinary team and stayed at three stations.</p>
+
+        <h3>Traverse from Neumayer III to Kohnen</h3>
+        <p>Together with another PhD student, I travelled 760 km by skidoo from Neumayer III to Kohnen station. On the way, we measured the existing stakes and put in new ones, over 1200 stakes in total. At first there was a stake every 500 m, then every 1 km, and near the end every 3 km. I also measured the density of the snow along the route.</p>
+        <figure class="field-map">
+            <a href="antarctic-traverse-map.jpg" target="_blank"><img src="antarctic-traverse-map.jpg" alt="Map of Antarctica with the study area marked, and a detailed map of the traverse route from Neumayer III to Kohnen station"></a>
+            <figcaption class="photo-caption">Route of the skidoo traverse from Neumayer III to Kohnen station</figcaption>
+        </figure>
+
+        <h3>Neumayer III</h3>
+        <p>At Neumayer III, we prepared the traverse and worked with ApRES and pRES radars. We dug out the instruments, maintained them and made new measurements.</p>
+
+        <h3>Kohnen</h3>
+        <p>At Kohnen, we mostly took snow samples from trenches. We also worked on borehole thermometry, which included getting the thermometry system to work.</p>
+
+        <h3>Photos</h3>
         <div class="photo-grid">
             <div class="photo-item">
                 <img src="ant_kohnen.jpeg" alt="Kohnen Station">
@@ -953,9 +984,6 @@
             </div>
             -->
 
-        </div>
-        <div class="field-description">
-            <p>Participated in an Antarctic expedition to gather varied sets data. Worked closely with a multidisciplinary team, and stayed at 3 different stations.</p>
         </div>
 
 
